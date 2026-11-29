@@ -1,0 +1,50 @@
+# ws-base 스킬 환경
+
+이 폴더는 Codex·Pi와 Claude Code에서 함께 쓰는 스킬을 관리한다. 각 스킬의 원본은 하위 Git 저장소에 한 번만 받고, 각 에이전트의 전역 스킬 폴더에는 심볼릭 링크를 만든다.
+
+## 새 컴퓨터에서 복원
+
+Git과 Bash가 있는 macOS 또는 Linux에서 이 설정 저장소를 클론한 뒤 실행한다. 클론 위치와 사용자 이름은 컴퓨터마다 달라도 된다.
+
+```bash
+cd ~/ws-base  # 이 설정 저장소를 클론한 경로
+./setup-skills.sh
+```
+
+새로 받는 저장소는 `skills.lock`에 기록한 커밋으로 로컬 `main`을 만든다. 같은 스크립트를 다시 실행하면 이미 맞는 링크는 그대로 사용한다. 기존 체크아웃의 버전이 다르면 이를 알리고 현재 버전을 사용한다. 같은 이름의 다른 스킬과 충돌하면 해당 경로를 출력하고 중단한다.
+
+## 설치되는 스킬
+
+| 저장소 | 연결할 원본 폴더 | 현재 개수 |
+|---|---|---:|
+| superpowers | `skills/` 아래에서 `SKILL.md`가 있는 각 폴더 | 15 |
+| pm-skills | `pm-execution/skills/`, `pm-product-discovery/skills/` 아래의 각 스킬 | 31 |
+| archify | `archify/`, `archify-pr/` | 2 |
+| ui-ux-pro-max-skill | `.claude/skills/ui-ux-pro-max/` | 1 |
+
+각 스킬은 Codex·Pi용 `~/.agents/skills/`와 Claude Code용 `~/.claude/skills/`에 같은 이름으로 연결된다. 복원 범위는 위 저장소의 스킬이다. 에이전트 앱, 플러그인, 계정 설정은 컴퓨터별로 관리한다.
+
+설치 후 Archify는 Node.js 18 이상, UI/UX 검색은 Python 3으로 확인할 수 있다.
+
+```bash
+node ~/.agents/skills/archify/bin/archify.mjs doctor
+python3 -B ~/.agents/skills/ui-ux-pro-max/scripts/search.py "keyboard focus" --domain ux -n 1
+```
+
+## 최신 릴리스로 갱신
+
+GitHub CLI(`gh`)에서 릴리스를 조회할 수 있는 상태에서 실행한다.
+
+```bash
+./update-skills.sh
+```
+
+업데이트 스크립트는 직속 하위 Git 저장소마다 최신 GitHub 릴리스를 확인한다. 작업 트리가 깨끗한 `main`에서 fast-forward 가능한 경우에만 갱신한다. 현재 커밋이 릴리스보다 앞서면 건너뛴다. 링크는 갱신된 파일을 바로 가리킨다. 갱신 후 새로 추가된 스킬 폴더도 연결하려면 `./setup-skills.sh`를 다시 실행한다.
+
+## 다른 컴퓨터에도 같은 버전 적용
+
+`skills.lock`의 각 줄은 폴더 이름, 원격 URL, 커밋 SHA 순서다. 최신 릴리스 갱신과 설치 기준 버전 변경은 별도다. 검증한 버전을 다음 설치의 기준으로 삼으려면 해당 저장소에서 `git rev-parse HEAD`를 실행하고 그 SHA를 `skills.lock`에 반영해 커밋한다.
+
+이미 설치한 다른 컴퓨터에서는 이 설정 저장소를 갱신한 뒤 변경된 하위 저장소에서 `git fetch origin`과 `git merge --ff-only <기록한-SHA>`를 실행하고 `./setup-skills.sh`로 링크를 확인한다.
+
+Git으로 공유할 파일은 `README.md`, `.gitignore`, `skills.lock`, `setup-skills.sh`, `update-skills.sh`다. 하위 저장소 네 개는 `.gitignore`로 제외한다.
