@@ -13,6 +13,32 @@ cd ~/ws-base  # 이 설정 저장소를 클론한 경로
 
 새로 받는 저장소는 `skills.lock`에 기록한 커밋으로 로컬 `main`을 만든다. 같은 스크립트를 다시 실행하면 이미 맞는 링크는 그대로 사용한다. 기존 체크아웃의 버전이 다르면 이를 알리고 현재 버전을 사용한다. 같은 이름의 다른 스킬과 충돌하면 해당 경로를 출력하고 중단한다.
 
+## 회사 Ubuntu에서 Codex·Claude Code·Pi 사용
+
+세 에이전트를 실행하는 일반 사용자 계정에서 `./setup-skills.sh`를 한 번 실행한다. 스크립트가 Ubuntu의 홈과 실제 클론 경로를 기준으로 링크를 만든다. Mac의 홈 디렉터리에 있는 링크를 복사할 필요가 없다.
+
+| 에이전트 | 사용하는 전역 경로 | 설치 후 확인 |
+|---|---|---|
+| Codex | `~/.agents/skills/` | 새 세션에서 `$archify` 입력 후 스킬 선택 |
+| Claude Code | `~/.claude/skills/` | 새 세션에서 `/archify` 검색 |
+| Pi 0.54.0 이상 | `~/.agents/skills/` (Codex와 공유) | Pi에서 `/reload` 후 `/skill:archify` 검색 |
+
+`pi --version`으로 회사 버전을 확인한다. Pi 0.54.0에서 공용 경로 자동 탐색이 추가됐다. 이전 버전을 고정해서 쓰는 경우에는 Pi의 스킬 설정에 공용 폴더를 추가하거나 지원 버전으로 갱신한다. [Pi 변경 기록](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/CHANGELOG.md#0540---2026-02-19) · [Pi 스킬 문서](https://docs.pi.dev/latest/skills)
+
+원격 저장소 없이 옮기려면 Mac의 설정 저장소에서 아래 명령을 실행한 뒤 생성된 파일을 Ubuntu로 전송한다.
+
+```bash
+git -C ~/ws-base bundle create ~/ws-base.bundle main
+```
+
+Ubuntu에서 번들을 홈에 두고 아래 명령을 실행한다. 설치 중에는 `skills.lock`에 있는 하위 저장소 네 곳에 접근할 수 있어야 한다.
+
+```bash
+git clone -b main ~/ws-base.bundle ~/ws-base
+cd ~/ws-base
+./setup-skills.sh
+```
+
 ## 설치되는 스킬
 
 | 저장소 | 연결할 원본 폴더 | 현재 개수 |
