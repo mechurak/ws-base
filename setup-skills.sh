@@ -7,14 +7,9 @@ while read -r name url commit; do
     if [[ ! -e "$repo" && ! -L "$repo" ]]; then
         git clone --no-checkout "$url" "$repo"
         git -C "$repo" switch -C main "$commit"
-    else
-        if [[ ! -e "$repo/.git" || "$(git -C "$repo" config --get remote.origin.url)" != "$url" ]]; then
-            echo "저장소 경로 또는 origin이 다릅니다: $repo" >&2
-            exit 1
-        fi
-        if [[ "$(git -C "$repo" rev-parse HEAD)" != "$commit" ]]; then
-            echo "$name: 기존 체크아웃과 skills.lock의 커밋이 다릅니다. 기존 버전을 사용합니다." >&2
-        fi
+    elif [[ ! -e "$repo/.git" ]] || ! git -C "$repo" rev-parse --verify --quiet 'HEAD^{commit}' >/dev/null; then
+        echo "유효한 Git 체크아웃이 아닙니다: $repo" >&2
+        exit 1
     fi
 done < "$root/skills.lock"
 
