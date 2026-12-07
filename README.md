@@ -31,12 +31,12 @@ cd ~/ws-base  # 이 설정 저장소를 클론한 경로
 git -C ~/ws-base bundle create ~/ws-base.bundle main
 ```
 
-Ubuntu에서 번들을 홈에 두고 아래 명령을 실행한다. 이 번들에는 하위 저장소가 포함되지 않는다. GitHub 접근이 제한된 환경에서는 설정 저장소를 클론한 뒤 아래 표의 폴더 이름으로 사내 미러를 클론하거나 기존 체크아웃을 `.git`과 함께 복사한다. 네 폴더를 모두 준비하면 오프라인으로 설치할 수 있다.
+Ubuntu에서 번들을 홈에 두고 아래 명령을 실행한다. 이 번들에는 하위 저장소가 포함되지 않는다. GitHub 접근이 제한된 환경에서는 설정 저장소를 클론한 뒤 아래 표의 폴더 이름으로 사내 미러를 클론하거나 기존 체크아웃을 `.git`과 함께 복사한다. 표에 있는 폴더를 모두 준비하면 오프라인으로 설치할 수 있다.
 
 ```bash
 git clone -b main ~/ws-base.bundle ~/ws-base
 cd ~/ws-base
-# 오프라인 설치 시 여기에 하위 저장소 네 개를 준비한다.
+# 오프라인 설치 시 여기에 표의 하위 저장소를 준비한다.
 ./setup-skills.sh
 ```
 
@@ -48,6 +48,9 @@ cd ~/ws-base
 | pm-skills | `pm-execution/skills/`, `pm-product-discovery/skills/` 아래의 각 스킬 | 31 |
 | archify | `archify/`, `archify-pr/` | 2 |
 | ui-ux-pro-max-skill | `.claude/skills/ui-ux-pro-max/` | 1 |
+| vercel-agent-skills | `skills/web-design-guidelines/`, `skills/react-best-practices/` | 2 |
+
+React 스킬은 원본 `SKILL.md`에 선언된 이름인 `vercel-react-best-practices`로 연결된다.
 
 각 스킬은 Codex·Pi용 `~/.agents/skills/`와 Claude Code용 `~/.claude/skills/`에 같은 이름으로 연결된다. 복원 범위는 위 저장소의 스킬이다. 에이전트 앱, 플러그인, 계정 설정은 컴퓨터별로 관리한다.
 
@@ -74,4 +77,4 @@ GitHub CLI(`gh`)에서 릴리스를 조회할 수 있는 상태에서 실행한�
 
 이미 설치한 다른 컴퓨터에서는 이 설정 저장소를 갱신한 뒤 변경된 하위 저장소에서 `git fetch origin`과 `git merge --ff-only <기록한-SHA>`를 실행하고 `./setup-skills.sh`로 링크를 확인한다.
 
-Git으로 공유할 파일은 `README.md`, `.gitignore`, `skills.lock`, `setup-skills.sh`, `update-skills.sh`다. 하위 저장소 네 개는 `.gitignore`로 제외한다.
+Git으로 공유할 파일은 `README.md`, `.gitignore`, `skills.lock`, `setup-skills.sh`, `update-skills.sh`다. 하위 저장소는 `.gitignore`로 제외한다.

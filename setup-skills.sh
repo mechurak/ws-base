@@ -19,6 +19,7 @@ sources=(
     "$root"/pm-skills/pm-product-discovery/skills/*/SKILL.md
     "$root"/archify/{archify,archify-pr}/SKILL.md
     "$root"/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/SKILL.md
+    "$root"/vercel-agent-skills/skills/{web-design-guidelines,react-best-practices}/SKILL.md
 )
 
 for dest in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
@@ -26,7 +27,11 @@ for dest in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
     for file in "${sources[@]}"; do
         [[ -f "$file" ]] || { echo "스킬 파일을 찾을 수 없습니다: $file" >&2; exit 1; }
         src=${file%/SKILL.md}
-        link="$dest/${src##*/}"
+        name=${src##*/}
+        if [[ "$src" == "$root/vercel-agent-skills/skills/react-best-practices" ]]; then
+            name=vercel-react-best-practices
+        fi
+        link="$dest/$name"
         if [[ -L "$link" && "$link" -ef "$src" ]]; then
             continue
         fi
