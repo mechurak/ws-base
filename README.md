@@ -45,10 +45,11 @@ cd ~/ws-base
 | 저장소 | 연결할 원본 폴더 | 현재 개수 |
 |---|---|---:|
 | superpowers | `skills/` 아래에서 `SKILL.md`가 있는 각 폴더 | 15 |
-| pm-skills | `pm-execution/skills/`, `pm-product-discovery/skills/` 아래의 각 스킬 | 31 |
 | archify | `archify/`, `archify-pr/` | 2 |
 | ui-ux-pro-max-skill | `.claude/skills/ui-ux-pro-max/` | 1 |
 | vercel-agent-skills | `skills/web-design-guidelines/`, `skills/react-best-practices/` | 2 |
+
+기존 설치에서 `./setup-skills.sh`를 다시 실행하면 이 체크아웃에서 연결한 `pm-skills` 링크를 정리한다. 로컬 `pm-skills/` 저장소는 보관되며 업데이트 대상에서 제외된다.
 
 React 스킬은 원본 `SKILL.md`에 선언된 이름인 `vercel-react-best-practices`로 연결된다.
 

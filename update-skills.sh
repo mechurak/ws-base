@@ -36,7 +36,7 @@ update_repo() (
 
 status=0
 for repo in "$root"/*/; do
-    [[ -e "${repo}.git" ]] || continue
+    [[ "$repo" != "$root/pm-skills/" && -e "${repo}.git" ]] || continue
     name=${repo%/}
     echo "[${name##*/}]"
     update_repo "$repo" || status=1

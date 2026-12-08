@@ -15,8 +15,6 @@ done < "$root/skills.lock"
 
 sources=(
     "$root"/superpowers/skills/*/SKILL.md
-    "$root"/pm-skills/pm-execution/skills/*/SKILL.md
-    "$root"/pm-skills/pm-product-discovery/skills/*/SKILL.md
     "$root"/archify/{archify,archify-pr}/SKILL.md
     "$root"/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/SKILL.md
     "$root"/vercel-agent-skills/skills/{web-design-guidelines,react-best-practices}/SKILL.md
@@ -40,6 +38,17 @@ for dest in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
             exit 1
         fi
         ln -s "$src" "$link"
+    done
+
+    # 이전 셋업이 만든 PM 스킬 링크는 원본 체크아웃이 없어도 정리한다.
+    for link in "$dest"/*; do
+        [[ -L "$link" ]] || continue
+        name=${link##*/}
+        case "$(readlink "$link")" in
+            "$root/pm-skills/pm-execution/skills/$name"|"$root/pm-skills/pm-product-discovery/skills/$name")
+                unlink "$link"
+                ;;
+        esac
     done
 done
 echo "에이전트 경로 두 곳에 스킬 ${#sources[@]}개씩 연결했습니다."
