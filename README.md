@@ -13,6 +13,17 @@ cd ~/ws-base  # 이 설정 저장소를 클론한 경로
 
 새로 받는 저장소는 `skills.lock`에 기록한 커밋으로 로컬 `main`을 만든다. 같은 스크립트를 다시 실행하면 이미 맞는 링크는 그대로 사용한다. 이미 있는 하위 저장소에서는 현재 체크아웃의 스킬을 바로 연결한다. 이때 원격 URL이나 커밋이 달라도 되고, 네트워크 접근도 필요 없다. 같은 이름의 다른 스킬과 충돌하면 해당 경로를 출력하고 중단한다.
 
+### Windows에서 PowerShell로 설치
+
+Git for Windows를 설치하고, 에이전트를 사용할 계정의 PowerShell에서 이 저장소를 클론한 폴더로 이동한다. PowerShell 7에서는 Windows 개발자 모드를 켜면 일반 권한으로 심볼릭 링크를 만들 수 있다. Windows PowerShell 5.1을 쓰거나 링크 생성 권한 오류가 나면 같은 계정에서 PowerShell을 관리자 권한으로 실행한다.
+
+```powershell
+.\setup-skills.ps1
+Get-Item "$HOME\.agents\skills\archify", "$HOME\.claude\skills\archify" | Select-Object FullName, LinkType, Target
+```
+
+두 항목의 `LinkType`이 `SymbolicLink`이고 `Target`이 클론 안의 같은 `archify\archify` 폴더를 가리키면 연결된 것이다. 스킬 목록과 설치 기준 커밋은 Bash 설치와 같다.
+
 ## 회사 Ubuntu에서 Codex·Claude Code·Pi 사용
 
 세 에이전트를 실행하는 일반 사용자 계정에서 `./setup-skills.sh`를 한 번 실행한다. 스크립트가 Ubuntu의 홈과 실제 클론 경로를 기준으로 링크를 만든다. Mac의 홈 디렉터리에 있는 링크를 복사할 필요가 없다.
@@ -70,7 +81,13 @@ GitHub CLI(`gh`)에서 릴리스를 조회할 수 있는 상태에서 실행한�
 ./update-skills.sh
 ```
 
-업데이트 스크립트는 직속 하위 Git 저장소마다 최신 GitHub 릴리스를 확인한다. 작업 트리가 깨끗한 `main`에서 fast-forward 가능한 경우에만 갱신한다. 현재 커밋이 릴리스보다 앞서면 건너뛴다. 링크는 갱신된 파일을 바로 가리킨다. 갱신 후 새로 추가된 스킬 폴더도 연결하려면 `./setup-skills.sh`를 다시 실행한다.
+Windows PowerShell에서는 같은 폴더에서 아래 명령을 실행한다.
+
+```powershell
+.\update-skills.ps1
+```
+
+업데이트 스크립트는 직속 하위 Git 저장소마다 최신 GitHub 릴리스를 확인한다. 작업 트리가 깨끗한 `main`에서 fast-forward 가능한 경우에만 갱신한다. 현재 커밋이 릴리스보다 앞서면 건너뛴다. 링크는 갱신된 파일을 바로 가리킨다. 갱신 후 새로 추가된 스킬 폴더도 연결하려면 Windows에서는 `.\setup-skills.ps1`, macOS·Linux에서는 `./setup-skills.sh`를 다시 실행한다.
 
 ## 다른 컴퓨터에도 같은 버전 적용
 
@@ -78,4 +95,4 @@ GitHub CLI(`gh`)에서 릴리스를 조회할 수 있는 상태에서 실행한�
 
 이미 설치한 다른 컴퓨터에서는 이 설정 저장소를 갱신한 뒤 변경된 하위 저장소에서 `git fetch origin`과 `git merge --ff-only <기록한-SHA>`를 실행하고 `./setup-skills.sh`로 링크를 확인한다.
 
-Git으로 공유할 파일은 `README.md`, `.gitignore`, `skills.lock`, `setup-skills.sh`, `update-skills.sh`다. 하위 저장소는 `.gitignore`로 제외한다.
+Git으로 공유할 파일은 `README.md`, `.gitignore`, `skills.lock`, `setup-skills.sh`, `setup-skills.ps1`, `update-skills.sh`, `update-skills.ps1`이다. 하위 저장소는 `.gitignore`로 제외한다.
