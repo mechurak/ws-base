@@ -57,12 +57,15 @@ cd ~/ws-base
 |---|---|---:|
 | superpowers | `skills/` 아래에서 `SKILL.md`가 있는 각 폴더 | 15 |
 | archify | `archify/`, `archify-pr/` | 2 |
-| ui-ux-pro-max-skill | `.claude/skills/ui-ux-pro-max/` | 1 |
-| vercel-agent-skills | `skills/web-design-guidelines/`, `skills/react-best-practices/` | 2 |
+| pm-skills | `pm-execution/skills/` 아래의 `create-prd/`, `user-stories/`, `test-scenarios/` | 3 |
+| ui-ux-pro-max-skill | `.claude/skills/` 아래의 `ui-ux-pro-max/`, `design-system/`, `ui-styling/` | 3 |
+| vercel-agent-skills | `skills/react-best-practices/` | 1 |
 
-기존 설치에서 `./setup-skills.sh`를 다시 실행하면 이 체크아웃에서 연결한 `pm-skills` 링크를 정리한다. 로컬 `pm-skills/` 저장소는 보관되며 업데이트 대상에서 제외된다.
+PM Skills는 세 개만 연결한다. Codex에서는 `$create-prd`로 제품 요구사항 문서를 작성하고, `$user-stories`로 기능별 사용자 스토리와 인수 조건을 정리한 뒤 `$test-scenarios`로 검증 절차와 기대 결과를 작성할 수 있다. 설치 스크립트는 이 체크아웃의 `pm-execution`과 `pm-product-discovery`에서 연결한 이전 링크 중 설치 목록에서 빠진 것만 정리한다.
 
-React 스킬은 원본 `SKILL.md`에 선언된 이름인 `vercel-react-best-practices`로 연결된다.
+화면 설계와 사용성 검토에는 `ui-ux-pro-max`, 디자인 토큰과 컴포넌트 상태 정의에는 `design-system`, shadcn/ui와 Tailwind CSS로 화면을 구현할 때는 `ui-styling`을 사용할 수 있다.
+
+React 스킬은 원본 `SKILL.md`에 선언된 이름인 `vercel-react-best-practices`로 연결된다. 설치 스크립트를 다시 실행하면 이 체크아웃에서 연결했던 `web-design-guidelines` 링크가 제거된다.
 
 각 스킬은 Codex·Pi용 `~/.agents/skills/`와 Claude Code용 `~/.claude/skills/`에 같은 이름으로 연결된다. 복원 범위는 위 저장소의 스킬이다. 에이전트 앱, 플러그인, 계정 설정은 컴퓨터별로 관리한다.
 

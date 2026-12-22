@@ -31,8 +31,12 @@ if (!$sources.Count) { throw "No skills found in $superpowers" }
 $fixedSources = @(
     'archify/archify'
     'archify/archify-pr'
+    'pm-skills/pm-execution/skills/create-prd'
+    'pm-skills/pm-execution/skills/user-stories'
+    'pm-skills/pm-execution/skills/test-scenarios'
     'ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max'
-    'vercel-agent-skills/skills/web-design-guidelines'
+    'ui-ux-pro-max-skill/.claude/skills/design-system'
+    'ui-ux-pro-max-skill/.claude/skills/ui-styling'
     'vercel-agent-skills/skills/react-best-practices'
 )
 foreach ($relative in $fixedSources) {
@@ -63,9 +67,15 @@ foreach ($agent in '.agents', '.claude') {
         New-Item -ItemType SymbolicLink -Path $link -Target $source | Out-Null
     }
 
-    # Only unlink legacy PM entries pointing into this workspace.
+    # Only unlink legacy entries pointing into this workspace.
     foreach ($entry in Get-ChildItem -LiteralPath $dest -Force) {
         if ($entry.LinkType -ne 'SymbolicLink') { continue }
+        if ($sources -contains [string]$entry.Target) { continue }
+        if ($entry.Name -eq 'web-design-guidelines' -and
+            [string]$entry.Target -eq (Join-Path $PSScriptRoot 'vercel-agent-skills/skills/web-design-guidelines')) {
+            $entry.Delete()
+            continue
+        }
         foreach ($group in 'pm-execution', 'pm-product-discovery') {
             $legacy = Join-Path $PSScriptRoot "pm-skills/$group/skills/$($entry.Name)"
             if ([string]$entry.Target -eq $legacy) {

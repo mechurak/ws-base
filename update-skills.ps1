@@ -38,7 +38,7 @@ function Update-SkillRepo {
 
 $status = 0
 foreach ($repo in Get-ChildItem -LiteralPath $PSScriptRoot -Directory) {
-    if ($repo.Name.StartsWith('.') -or $repo.Name -eq 'pm-skills') { continue }
+    if ($repo.Name.StartsWith('.')) { continue }
     if (!(Test-Path -LiteralPath (Join-Path $repo.FullName '.git'))) { continue }
     Write-Output "[$($repo.Name)]"
     try {

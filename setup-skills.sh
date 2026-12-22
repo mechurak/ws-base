@@ -16,8 +16,9 @@ done < "$root/skills.lock"
 sources=(
     "$root"/superpowers/skills/*/SKILL.md
     "$root"/archify/{archify,archify-pr}/SKILL.md
-    "$root"/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/SKILL.md
-    "$root"/vercel-agent-skills/skills/{web-design-guidelines,react-best-practices}/SKILL.md
+    "$root"/pm-skills/pm-execution/skills/{create-prd,user-stories,test-scenarios}/SKILL.md
+    "$root"/ui-ux-pro-max-skill/.claude/skills/{ui-ux-pro-max,design-system,ui-styling}/SKILL.md
+    "$root"/vercel-agent-skills/skills/react-best-practices/SKILL.md
 )
 
 for dest in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
@@ -40,12 +41,21 @@ for dest in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
         ln -s "$src" "$link"
     done
 
-    # 이전 셋업이 만든 PM 스킬 링크는 원본 체크아웃이 없어도 정리한다.
+    # 이 체크아웃에서 연결한 스킬 중 설치 목록에서 빠진 링크만 정리한다.
     for link in "$dest"/*; do
         [[ -L "$link" ]] || continue
         name=${link##*/}
-        case "$(readlink "$link")" in
+        target=$(readlink "$link")
+        case "$target" in
+            "$root/vercel-agent-skills/skills/web-design-guidelines")
+                if [[ "$name" == web-design-guidelines ]]; then
+                    unlink "$link"
+                fi
+                ;;
             "$root/pm-skills/pm-execution/skills/$name"|"$root/pm-skills/pm-product-discovery/skills/$name")
+                for file in "${sources[@]}"; do
+                    [[ "$file" == "$target/SKILL.md" ]] && continue 2
+                done
                 unlink "$link"
                 ;;
         esac
