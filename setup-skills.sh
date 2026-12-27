@@ -16,6 +16,7 @@ done < "$root/skills.lock"
 sources=(
     "$root"/superpowers/skills/*/SKILL.md
     "$root"/archify/{archify,archify-pr}/SKILL.md
+    "$root"/obsidian-skills/plugins/obsidian/skills/obsidian-markdown/SKILL.md
     "$root"/pm-skills/pm-execution/skills/{create-prd,user-stories,test-scenarios}/SKILL.md
     "$root"/ui-ux-pro-max-skill/.claude/skills/{ui-ux-pro-max,design-system,ui-styling}/SKILL.md
     "$root"/vercel-agent-skills/skills/react-best-practices/SKILL.md

@@ -57,9 +57,12 @@ cd ~/ws-base
 |---|---|---:|
 | superpowers | `skills/` 아래에서 `SKILL.md`가 있는 각 폴더 | 15 |
 | archify | `archify/`, `archify-pr/` | 2 |
+| obsidian-skills | `plugins/obsidian/skills/obsidian-markdown/` | 1 |
 | pm-skills | `pm-execution/skills/` 아래의 `create-prd/`, `user-stories/`, `test-scenarios/` | 3 |
 | ui-ux-pro-max-skill | `.claude/skills/` 아래의 `ui-ux-pro-max/`, `design-system/`, `ui-styling/` | 3 |
 | vercel-agent-skills | `skills/react-best-practices/` | 1 |
+
+Obsidian 스킬은 `obsidian-markdown`만 연결한다. Codex에서 `$obsidian-markdown`으로 노트의 위키링크, 임베드, 콜아웃, 속성을 편집할 수 있다.
 
 PM Skills는 세 개만 연결한다. Codex에서는 `$create-prd`로 제품 요구사항 문서를 작성하고, `$user-stories`로 기능별 사용자 스토리와 인수 조건을 정리한 뒤 `$test-scenarios`로 검증 절차와 기대 결과를 작성할 수 있다. 설치 스크립트는 이 체크아웃의 `pm-execution`과 `pm-product-discovery`에서 연결한 이전 링크 중 설치 목록에서 빠진 것만 정리한다.
 
