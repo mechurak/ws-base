@@ -31,6 +31,7 @@ if (!$sources.Count) { throw "No skills found in $superpowers" }
 $fixedSources = @(
     'archify/archify'
     'archify/archify-pr'
+    'addyosmani-agent-skills/skills/documentation-and-adrs'
     'obsidian-skills/plugins/obsidian/skills/obsidian-markdown'
     'pm-skills/pm-execution/skills/create-prd'
     'pm-skills/pm-execution/skills/user-stories'

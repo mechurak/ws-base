@@ -2,6 +2,11 @@
 
 이 폴더는 Codex·Pi와 Claude Code에서 함께 쓰는 스킬을 관리한다. 각 스킬의 원본은 하위 Git 저장소에 한 번만 받고, 각 에이전트의 전역 스킬 폴더에는 심볼릭 링크를 만든다.
 
+## 프로젝트에서 활용하기
+
+- [스킬 구성과 개발 워크플로](docs/skill-workflow.md)에서 작업별 스킬 선택법, 예시 프롬프트, 개발 문서 관리 후보 비교를 확인한다.
+- [프로젝트 문서 관리](docs/project-documentation.md)에서 PRD·아키텍처·설계의 경계, 모듈 문서와 ADR 예시, 기존 문서 정비 방법을 확인한다.
+
 ## 새 컴퓨터에서 복원
 
 Git과 Bash가 있는 macOS 또는 Linux에서 이 설정 저장소를 클론한 뒤 실행한다. 클론 위치와 사용자 이름은 컴퓨터마다 달라도 된다.
@@ -57,10 +62,13 @@ cd ~/ws-base
 |---|---|---:|
 | superpowers | `skills/` 아래에서 `SKILL.md`가 있는 각 폴더 | 15 |
 | archify | `archify/`, `archify-pr/` | 2 |
+| addyosmani-agent-skills | `skills/documentation-and-adrs/` | 1 |
 | obsidian-skills | `plugins/obsidian/skills/obsidian-markdown/` | 1 |
 | pm-skills | `pm-execution/skills/` 아래의 `create-prd/`, `user-stories/`, `test-scenarios/` | 3 |
 | ui-ux-pro-max-skill | `.claude/skills/` 아래의 `ui-ux-pro-max/`, `design-system/`, `ui-styling/` | 3 |
 | vercel-agent-skills | `skills/react-best-practices/` | 1 |
+
+[addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)에서는 `documentation-and-adrs`만 연결한다. ADR 작성과 코드·문서 불일치 검토에 사용한다. Codex에서는 `$documentation-and-adrs`, Claude Code에서는 `/documentation-and-adrs`, Pi에서는 `/skill:documentation-and-adrs`로 호출한다.
 
 Obsidian 스킬은 `obsidian-markdown`만 연결한다. Codex에서 `$obsidian-markdown`으로 노트의 위키링크, 임베드, 콜아웃, 속성을 편집할 수 있다.
 
@@ -101,4 +109,4 @@ Windows PowerShell에서는 같은 폴더에서 아래 명령을 실행한다.
 
 이미 설치한 다른 컴퓨터에서는 이 설정 저장소를 갱신한 뒤 변경된 하위 저장소에서 `git fetch origin`과 `git merge --ff-only <기록한-SHA>`를 실행하고 `./setup-skills.sh`로 링크를 확인한다.
 
-Git으로 공유할 파일은 `README.md`, `.gitignore`, `skills.lock`, `setup-skills.sh`, `setup-skills.ps1`, `update-skills.sh`, `update-skills.ps1`이다. 하위 저장소는 `.gitignore`로 제외한다.
+Git으로 공유할 파일은 `README.md`, `docs/`의 문서, `.gitignore`, `skills.lock`, `setup-skills.sh`, `setup-skills.ps1`, `update-skills.sh`, `update-skills.ps1`이다. 하위 저장소는 `.gitignore`로 제외한다.
